@@ -3,67 +3,108 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#ef168f">
-  <title>Statice Goods Register</title>
+  <meta name="theme-color" content="#17121f">
+  <title>ワルプルギスの廻天 GOODS レジ</title>
 
   <style>
     :root {
-      --pink: #ef168f;
-      --pink-dark: #c90f74;
-      --pink-soft: #fff0f7;
-      --ink: #33242d;
-      --muted: #8b7882;
-      --line: #f1d8e5;
-      --paper: rgba(255, 255, 255, 0.94);
-      --shadow: 0 14px 40px rgba(142, 36, 91, 0.10);
-      --radius: 20px;
+      --bg: #100c16;
+      --bg-2: #17121f;
+      --panel: rgba(31, 24, 41, 0.92);
+      --panel-strong: #21182d;
+      --panel-soft: #2a2036;
+      --ink: #f4eff7;
+      --muted: #b9adbf;
+      --purple: #8f6aa9;
+      --purple-bright: #b996d0;
+      --gold: #b59331;
+      --gold-soft: #d8c27a;
+      --line: rgba(216, 194, 122, 0.22);
+      --line-purple: rgba(185, 150, 208, 0.20);
+      --danger: #d887aa;
+      --radius: 18px;
+      --shadow: 0 18px 46px rgba(0, 0, 0, 0.28);
     }
 
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
       color: var(--ink);
       background:
-        radial-gradient(circle at top left, rgba(239, 22, 143, 0.08), transparent 34rem),
-        linear-gradient(180deg, #fffafd 0%, #fff7fb 55%, #fff 100%);
+        radial-gradient(circle at 10% 2%, rgba(143, 106, 169, 0.22), transparent 32rem),
+        radial-gradient(circle at 90% 28%, rgba(181, 147, 49, 0.08), transparent 27rem),
+        linear-gradient(180deg, #0d0912 0%, var(--bg-2) 43%, #0c0911 100%);
       font-family:
         -apple-system, BlinkMacSystemFont, "Helvetica Neue",
         "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
       -webkit-text-size-adjust: 100%;
+      min-height: 100vh;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      z-index: -1;
+      width: 460px;
+      height: 460px;
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0.18;
+    }
+
+    body::before {
+      top: 13vh;
+      right: -250px;
+      border: 1px solid rgba(216, 194, 122, 0.45);
+      box-shadow:
+        inset 0 0 0 28px transparent,
+        inset 0 0 0 29px rgba(216, 194, 122, 0.20),
+        inset 0 0 0 76px transparent,
+        inset 0 0 0 77px rgba(185, 150, 208, 0.18);
+    }
+
+    body::after {
+      bottom: 4vh;
+      left: -300px;
+      border: 1px solid rgba(185, 150, 208, 0.35);
+      box-shadow: inset 0 0 0 54px transparent, inset 0 0 0 55px rgba(185, 150, 208, 0.15);
     }
 
     button,
-    input {
-      font: inherit;
-    }
-
-    button {
-      touch-action: manipulation;
-    }
+    input { font: inherit; }
+    button { touch-action: manipulation; }
 
     .page {
-      width: min(100%, 1080px);
+      width: min(100%, 1100px);
       margin: 0 auto;
       padding: 0 16px 72px;
     }
 
     .hero {
+      position: relative;
       margin: 0 -16px;
-      background: var(--pink);
       overflow: hidden;
+      background: #efefe9;
+      border-bottom: 1px solid rgba(216, 194, 122, 0.35);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.22);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 5px;
+      background: linear-gradient(90deg, transparent, var(--gold), var(--purple-bright), var(--gold), transparent);
+      opacity: 0.75;
     }
 
     .hero img {
       display: block;
       width: 100%;
-      max-width: 1080px;
+      max-width: 1100px;
       height: auto;
       margin: 0 auto;
     }
@@ -74,68 +115,180 @@
       z-index: 50;
       margin: 0 -16px 22px;
       padding: 10px 16px;
-      background: rgba(255, 255, 255, 0.90);
-      border-bottom: 1px solid rgba(239, 22, 143, 0.14);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      box-shadow: 0 8px 24px rgba(111, 35, 73, 0.06);
+      background: rgba(14, 10, 19, 0.90);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
     }
 
     .sticky-inner {
-      width: min(100%, 1048px);
+      width: min(100%, 1068px);
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
     }
+
+    .sticky-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .clock-mark {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      flex: 0 0 auto;
+      border: 1px solid rgba(216, 194, 122, 0.72);
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 4px rgba(216, 194, 122, 0.05);
+    }
+
+    .clock-mark::before,
+    .clock-mark::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 1px;
+      transform-origin: bottom center;
+      background: var(--gold-soft);
+    }
+
+    .clock-mark::before { height: 9px; transform: translate(-50%, -100%) rotate(14deg); }
+    .clock-mark::after { height: 12px; transform: translate(-50%, -100%) rotate(118deg); }
+
+    .sticky-copy { min-width: 0; }
 
     .sticky-label {
-      color: var(--muted);
-      font-size: 12px;
-      letter-spacing: 0.12em;
-      font-weight: 700;
+      color: var(--gold-soft);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      font-weight: 800;
     }
 
-    .sticky-price {
-      color: var(--pink);
-      font-size: clamp(24px, 5vw, 34px);
-      line-height: 1;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
+    .sticky-count {
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 11px;
       white-space: nowrap;
     }
 
+    .sticky-price {
+      color: #fff;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(26px, 5vw, 38px);
+      line-height: 1;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      letter-spacing: 0.02em;
+      text-shadow: 0 0 18px rgba(185, 150, 208, 0.20);
+    }
+
     .intro {
-      display: flex;
-      justify-content: space-between;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
       align-items: end;
-      gap: 20px;
+      gap: 18px;
       margin: 28px 0 18px;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--gold-soft);
+      font-size: 11px;
+      letter-spacing: 0.26em;
+      font-weight: 800;
     }
 
     .intro h1 {
       margin: 0;
-      font-size: clamp(22px, 4.5vw, 34px);
-      letter-spacing: 0.02em;
+      font-family: Georgia, "Yu Mincho", "Hiragino Mincho ProN", serif;
+      font-weight: 500;
+      font-size: clamp(23px, 4vw, 32px);
+      letter-spacing: 0.08em;
     }
 
-    .intro p {
-      margin: 7px 0 0;
+    .intro-note {
+      margin: 10px 0 0;
       color: var(--muted);
-      font-size: 14px;
+      font-size: 12px;
       line-height: 1.7;
     }
 
     .reset-top {
-      border: 0;
+      border: 1px solid var(--line-purple);
       border-radius: 999px;
       padding: 10px 14px;
-      background: #fff;
+      background: rgba(42, 32, 54, 0.84);
       color: var(--muted);
-      box-shadow: 0 4px 18px rgba(75, 36, 55, 0.08);
       cursor: pointer;
       white-space: nowrap;
+      transition: border-color .18s ease, color .18s ease, background .18s ease;
+    }
+
+    .reset-top:hover {
+      border-color: rgba(216, 194, 122, 0.45);
+      color: var(--ink);
+      background: rgba(48, 37, 61, 0.92);
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .search-box {
+      position: relative;
+    }
+
+    .search-box::before {
+      content: "⌕";
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-54%);
+      color: var(--purple-bright);
+      font-size: 22px;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 15px 10px 42px;
+      border: 1px solid var(--line-purple);
+      border-radius: 14px;
+      outline: none;
+      color: var(--ink);
+      background: rgba(31, 24, 41, 0.78);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.01);
+    }
+
+    .search-input::placeholder { color: #817386; }
+    .search-input:focus { border-color: rgba(216, 194, 122, 0.52); }
+
+    .filter-button {
+      min-height: 46px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 16px;
+      color: var(--gold-soft);
+      background: rgba(31, 24, 41, 0.78);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .filter-button[aria-pressed="true"] {
+      color: #16101e;
+      background: var(--gold-soft);
+      border-color: var(--gold-soft);
     }
 
     .products {
@@ -145,28 +298,52 @@
     }
 
     .product {
+      position: relative;
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
       gap: 14px;
       align-items: center;
-      min-height: 112px;
+      min-height: 118px;
       padding: 18px;
-      background: var(--paper);
-      border: 1px solid rgba(239, 22, 143, 0.09);
+      overflow: hidden;
+      background: linear-gradient(145deg, rgba(35, 27, 46, 0.96), rgba(24, 18, 33, 0.96));
+      border: 1px solid var(--line-purple);
       border-radius: var(--radius);
-      box-shadow: 0 8px 28px rgba(124, 48, 87, 0.06);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.16);
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+
+    .product::before {
+      content: "";
+      position: absolute;
+      width: 52px;
+      height: 52px;
+      right: -28px;
+      top: -28px;
+      transform: rotate(45deg);
+      border: 1px solid rgba(181, 147, 49, 0.28);
     }
 
     .product.is-selected {
-      border-color: rgba(239, 22, 143, 0.28);
-      box-shadow: 0 10px 30px rgba(239, 22, 143, 0.09);
+      border-color: rgba(216, 194, 122, 0.52);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.22), inset 3px 0 0 rgba(181, 147, 49, 0.78);
+    }
+
+    .product.is-hidden { display: none; }
+
+    .product-index {
+      margin-bottom: 7px;
+      color: #7f7086;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 11px;
+      letter-spacing: 0.16em;
     }
 
     .product-name {
-      margin: 0 0 7px;
-      font-size: 16px;
-      line-height: 1.45;
-      font-weight: 750;
+      margin: 0 0 8px;
+      font-size: 15px;
+      line-height: 1.5;
+      font-weight: 700;
     }
 
     .product-meta {
@@ -177,96 +354,154 @@
     }
 
     .unit-price {
-      color: var(--pink-dark);
-      font-size: 15px;
-      font-weight: 700;
+      color: var(--gold-soft);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 16px;
+      font-weight: 600;
       font-variant-numeric: tabular-nums;
     }
 
     .subtotal {
       color: var(--muted);
-      font-size: 12px;
+      font-size: 11px;
       font-variant-numeric: tabular-nums;
     }
 
     .qty-control {
       display: grid;
-      grid-template-columns: 38px 42px 38px;
+      grid-template-columns: 36px 40px 36px;
       align-items: center;
       overflow: hidden;
-      border: 1px solid var(--line);
+      border: 1px solid rgba(216, 194, 122, 0.25);
       border-radius: 999px;
-      background: #fff;
+      background: rgba(10, 7, 14, 0.48);
     }
 
     .qty-button {
-      width: 38px;
+      width: 36px;
       height: 42px;
       padding: 0;
       border: 0;
       background: transparent;
-      color: var(--pink);
-      font-size: 22px;
+      color: var(--purple-bright);
+      font-size: 21px;
+      line-height: 1;
       font-weight: 500;
       cursor: pointer;
     }
 
-    .qty-button:active {
-      background: var(--pink-soft);
-    }
+    .qty-button:hover { background: rgba(185, 150, 208, 0.08); }
+    .qty-button:active { background: rgba(216, 194, 122, 0.10); }
 
     .qty {
-      min-width: 42px;
+      min-width: 40px;
       text-align: center;
-      font-size: 17px;
+      color: #fff;
+      font-size: 16px;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
     }
 
-    .receipt-wrap {
-      margin-top: 34px;
+    .empty-search {
+      display: none;
+      margin: 18px 0 4px;
+      padding: 26px 20px;
+      border: 1px dashed var(--line-purple);
+      border-radius: 16px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .empty-search.is-visible { display: block; }
+
+    .receipt-wrap { margin-top: 38px; }
+
+    .receipt-title-row {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 12px;
     }
 
     .receipt-title {
-      margin: 0 0 12px;
-      font-size: 18px;
+      margin: 0;
+      font-family: Georgia, "Yu Mincho", "Hiragino Mincho ProN", serif;
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+    }
+
+    .receipt-caption {
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.12em;
     }
 
     .receipt {
+      position: relative;
       overflow: hidden;
-      background: #fff;
-      border: 1px solid rgba(239, 22, 143, 0.13);
+      background: linear-gradient(155deg, rgba(38, 29, 50, 0.97), rgba(21, 16, 28, 0.98));
+      border: 1px solid rgba(216, 194, 122, 0.28);
       border-radius: 24px;
       box-shadow: var(--shadow);
     }
 
+    .receipt::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      right: -120px;
+      bottom: -145px;
+      border: 1px solid rgba(185, 150, 208, 0.17);
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 30px transparent, inset 0 0 0 31px rgba(181, 147, 49, 0.09);
+      pointer-events: none;
+    }
+
     .receipt-head {
+      position: relative;
       padding: 20px 22px 18px;
-      background: linear-gradient(135deg, var(--pink) 0%, #f53da1 100%);
+      background:
+        linear-gradient(110deg, rgba(116, 77, 139, 0.76), rgba(38, 28, 50, 0.94) 55%, rgba(181, 147, 49, 0.20));
       color: #fff;
+      border-bottom: 1px solid rgba(216, 194, 122, 0.20);
+    }
+
+    .receipt-head::before {
+      content: "◇";
+      position: absolute;
+      right: 20px;
+      top: 13px;
+      color: rgba(216, 194, 122, 0.70);
+      font-size: 31px;
+      font-family: Georgia, serif;
     }
 
     .receipt-head small {
       display: block;
       margin-bottom: 4px;
-      opacity: 0.82;
-      letter-spacing: 0.12em;
-      font-weight: 700;
+      color: var(--gold-soft);
+      letter-spacing: 0.20em;
+      font-weight: 800;
     }
 
     .receipt-head strong {
+      font-family: Georgia, "Times New Roman", serif;
       font-size: 22px;
+      letter-spacing: 0.05em;
+      font-weight: 600;
     }
 
-    .receipt-body {
-      padding: 6px 22px 22px;
-    }
+    .receipt-body { padding: 6px 22px 22px; }
 
     .receipt-empty {
       padding: 28px 0 20px;
       color: var(--muted);
       text-align: center;
-      font-size: 14px;
+      font-size: 13px;
     }
 
     .receipt-row {
@@ -274,7 +509,7 @@
       grid-template-columns: minmax(0, 1fr) auto;
       gap: 14px;
       padding: 14px 0;
-      border-bottom: 1px dashed var(--line);
+      border-bottom: 1px dashed rgba(216, 194, 122, 0.18);
     }
 
     .receipt-row-name {
@@ -285,13 +520,16 @@
     .receipt-row-detail {
       margin-top: 3px;
       color: var(--muted);
-      font-size: 12px;
+      font-size: 11px;
       font-variant-numeric: tabular-nums;
     }
 
     .receipt-row-price {
       align-self: center;
-      font-weight: 750;
+      color: var(--gold-soft);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 16px;
+      font-weight: 600;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
@@ -301,155 +539,131 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 16px;
-      padding-top: 20px;
+      padding-top: 22px;
     }
 
     .receipt-total-label {
-      font-size: 14px;
+      color: var(--gold-soft);
+      font-size: 12px;
       font-weight: 800;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.20em;
     }
 
     .receipt-total-price {
-      color: var(--pink);
-      font-size: clamp(28px, 6vw, 40px);
+      color: #fff;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(30px, 6vw, 42px);
       line-height: 1;
-      font-weight: 850;
+      font-weight: 600;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
 
     .actions {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr 1fr 1fr;
       gap: 10px;
       margin-top: 14px;
     }
 
     .action-button {
       min-height: 52px;
-      border-radius: 16px;
-      border: 0;
-      padding: 12px 16px;
+      border-radius: 15px;
+      padding: 12px 14px;
       font-weight: 800;
       cursor: pointer;
     }
 
     .action-primary {
-      background: var(--pink);
-      color: #fff;
-      box-shadow: 0 10px 24px rgba(239, 22, 143, 0.22);
+      border: 1px solid var(--gold-soft);
+      background: linear-gradient(135deg, #b99a42, #8f7426);
+      color: #17111e;
+      box-shadow: 0 10px 28px rgba(181, 147, 49, 0.18);
     }
 
     .action-secondary {
-      background: #fff;
-      color: var(--pink-dark);
-      border: 1px solid rgba(239, 22, 143, 0.18);
+      border: 1px solid var(--line-purple);
+      background: rgba(42, 32, 54, 0.86);
+      color: var(--ink);
     }
+
+    .action-button:disabled { opacity: 0.6; cursor: wait; }
 
     .notice {
       min-height: 22px;
       margin: 10px 2px 0;
       color: var(--muted);
-      font-size: 12px;
+      font-size: 11px;
       line-height: 1.6;
       text-align: center;
     }
 
-    .footer {
-      margin-top: 36px;
-      color: #ae929f;
+    .source-note {
+      margin: 30px 0 0;
+      padding: 14px 16px;
+      border-top: 1px solid var(--line-purple);
+      color: #8d8192;
+      font-size: 10px;
+      line-height: 1.8;
       text-align: center;
-      font-size: 11px;
-      letter-spacing: 0.08em;
     }
 
-    @media (max-width: 720px) {
-      .products {
-        grid-template-columns: 1fr;
-      }
-
-      .intro {
-        align-items: start;
-      }
-
-      .product {
-        min-height: 104px;
-        padding: 16px;
-      }
+    .footer {
+      margin-top: 20px;
+      color: #776b7b;
+      text-align: center;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 10px;
+      letter-spacing: 0.20em;
     }
 
-    @media (max-width: 520px) {
-      .page {
-        padding-left: 12px;
-        padding-right: 12px;
-      }
+    @media (max-width: 760px) {
+      .products { grid-template-columns: 1fr; }
+      .actions { grid-template-columns: 1fr 1fr; }
+      .action-primary { grid-column: 1 / -1; }
+    }
 
-      .hero,
-      .sticky-total {
-        margin-left: -12px;
-        margin-right: -12px;
-      }
-
-      .sticky-total {
-        padding-left: 12px;
-        padding-right: 12px;
-      }
-
-      .intro {
-        display: block;
-      }
-
-      .reset-top {
-        margin-top: 12px;
-      }
-
-      .product {
-        grid-template-columns: minmax(0, 1fr) auto;
-        gap: 10px;
-      }
-
-      .qty-control {
-        grid-template-columns: 34px 36px 34px;
-      }
-
-      .qty-button {
-        width: 34px;
-        height: 40px;
-      }
-
-      .qty {
-        min-width: 36px;
-      }
-
-      .receipt-body {
-        padding-left: 18px;
-        padding-right: 18px;
-      }
-
-      .actions {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 560px) {
+      .page { padding-left: 12px; padding-right: 12px; }
+      .hero, .sticky-total { margin-left: -12px; margin-right: -12px; }
+      .sticky-total { padding-left: 12px; padding-right: 12px; }
+      .intro { grid-template-columns: 1fr; align-items: start; }
+      .reset-top { justify-self: end; }
+      .toolbar { grid-template-columns: 1fr; }
+      .filter-button { width: 100%; }
+      .product { min-height: 108px; padding: 15px; gap: 10px; }
+      .product-name { font-size: 14px; }
+      .qty-control { grid-template-columns: 33px 35px 33px; }
+      .qty-button { width: 33px; height: 40px; }
+      .qty { min-width: 35px; }
+      .receipt-body { padding-left: 17px; padding-right: 17px; }
+      .actions { grid-template-columns: 1fr; }
+      .action-primary { grid-column: auto; }
+      .sticky-count { max-width: 145px; overflow: hidden; text-overflow: ellipsis; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
+      html { scroll-behavior: auto; }
+      .product, .reset-top { transition: none; }
     }
   </style>
 </head>
 
 <body>
   <div class="page">
-
     <header class="hero">
-      <img id="headerImage" src="header.png" alt="Statice UCKSDA MAAYA Line House Tour 2026">
+      <img id="headerImage" src="header.jpg" alt="劇場版 魔法少女まどか☆マギカ〈ワルプルギスの廻天〉">
     </header>
 
     <div class="sticky-total" aria-live="polite">
       <div class="sticky-inner">
-        <div class="sticky-label">CURRENT TOTAL</div>
+        <div class="sticky-meta">
+          <div class="clock-mark" aria-hidden="true"></div>
+          <div class="sticky-copy">
+            <div class="sticky-label">TOTAL</div>
+            <div class="sticky-count" id="stickyCount">0点 / 0種類</div>
+          </div>
+        </div>
         <div class="sticky-price" id="stickyTotal">￥0</div>
       </div>
     </div>
@@ -457,26 +671,38 @@
     <main>
       <section class="intro">
         <div>
-          <h1>Goods Register</h1>
-          <p>買うグッズの数量を入れるだけ。小計と合計を自動計算します。</p>
+          <p class="eyebrow">GOODS REGISTER</p>
+          <h1>劇場グッズ レジ</h1>
+          <p class="intro-note">＋ / − で数量を選ぶと合計が自動計算されます。購入上限数は劇場ごとの案内をご確認ください。</p>
         </div>
         <button class="reset-top" id="resetButton" type="button">数量をすべて0に戻す</button>
       </section>
 
+      <section class="toolbar" aria-label="商品絞り込み">
+        <label class="search-box">
+          <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">商品名で検索</span>
+          <input class="search-input" id="searchInput" type="search" placeholder="商品名で検索" autocomplete="off">
+        </label>
+        <button class="filter-button" id="selectedOnlyButton" type="button" aria-pressed="false">選択中だけ表示</button>
+      </section>
+
       <section class="products" id="productList" aria-label="グッズ一覧"></section>
+      <div class="empty-search" id="emptySearch">条件に合う商品がありません。</div>
 
       <section class="receipt-wrap" id="receiptSection">
-        <h2 class="receipt-title">購入リスト</h2>
+        <div class="receipt-title-row">
+          <h2 class="receipt-title">購入リスト</h2>
+          <div class="receipt-caption">TIME RECORD / CHECKOUT</div>
+        </div>
 
         <div class="receipt" id="receipt">
           <div class="receipt-head">
-            <small>STATICE GOODS</small>
+            <small>WALPURGIS GOODS</small>
             <strong>MY SHOPPING LIST</strong>
           </div>
 
           <div class="receipt-body">
             <div id="receiptItems"></div>
-
             <div class="receipt-total">
               <div class="receipt-total-label">TOTAL</div>
               <div class="receipt-total-price" id="receiptTotal">￥0</div>
@@ -485,20 +711,18 @@
         </div>
 
         <div class="actions">
-          <button class="action-button action-primary" id="saveImageButton" type="button">
-            購入リストを画像で保存
-          </button>
-
-          <button class="action-button action-secondary" id="scrollTopButton" type="button">
-            グッズ一覧に戻る
-          </button>
+          <button class="action-button action-primary" id="saveImageButton" type="button">購入リストを画像で保存</button>
+          <button class="action-button action-secondary" id="copyButton" type="button">購入リストをコピー</button>
+          <button class="action-button action-secondary" id="scrollTopButton" type="button">数量入力に戻る ↑</button>
         </div>
 
         <div class="notice" id="notice" aria-live="polite"></div>
       </section>
+
+      <p class="source-note">商品名・価格は『劇場版 魔法少女まどか☆マギカ〈ワルプルギスの廻天〉』公式 GOODS ページ（2026年8月27日確認）をもとにしています。価格は税込表記です。</p>
     </main>
 
-    <div class="footer">Statice Goods Register</div>
+    <div class="footer">GOODS REGISTER</div>
   </div>
 
 <script>
@@ -506,50 +730,64 @@
   "use strict";
 
   var products = [
-    { id: "pamphlet",   name: "パンフレット",             price: 4000 },
-    { id: "tshirt",     name: "ドライTシャツ",             price: 3500 },
-    { id: "uniform",    name: "ユニフォーム",              price: 7800 },
-    { id: "shorts",     name: "ナイロンショートパンツ",      price: 5500 },
-    { id: "hat",        name: "バケットハット",             price: 4000 },
-    { id: "towel",      name: "バスタオル",                price: 4000 },
-    { id: "sandals",    name: "シャワーサンダル",           price: 3500 },
-    { id: "penlight",   name: "ペンライト",                price: 3500 },
-    { id: "plush",      name: "ぬいぐるみポーチ",           price: 3000 },
-    { id: "shopper",    name: "ショッパー",                 price: 900 },
-    { id: "sticker",    name: "ステッカー",                 price: 600 },
-    { id: "acrylic",    name: "アクリルスタンド",           price: 1500 }
+    { id: "pamphlet-special", name: "パンフレット　特装版", price: 1300 },
+    { id: "pamphlet-normal", name: "パンフレット　通常版", price: 1100 },
+    { id: "clear-file-4", name: "クリアファイル（全4種）", price: 500 },
+    { id: "visual-acrylic-plate", name: "ビジュアルアクリルプレート（全5種）", price: 2200 },
+    { id: "special-postcard-set", name: "特殊印刷ポストカード　5枚セット", price: 900 },
+    { id: "tshirt", name: "Tシャツ（M / L）", price: 3850 },
+    { id: "acrylic-stand", name: "アクリルスタンド（全6種）", price: 1800 },
+    { id: "clear-file-7", name: "クリアファイル（全7種）", price: 500 },
+    { id: "random-can-badge-1", name: "ランダム缶バッジ vol.1（全8種）", price: 500 },
+    { id: "random-can-badge-2", name: "ランダム缶バッジ vol.2（全6種）", price: 500 },
+    { id: "scene-postcard-set", name: "場面カットポストカード10枚セット", price: 1000 },
+    { id: "mascot-plush", name: "マスコットぬいぐるみ（全6種）", price: 2500 },
+    { id: "costume-charm", name: "衣装チャーム（全6種）", price: 1980 },
+    { id: "ribbon-bag-charm", name: "リボンバッグチャーム（全6種）", price: 2200 },
+    { id: "tote-bag", name: "トートバッグ", price: 2900 },
+    { id: "lizard-stainedglass-charm", name: "トカゲさんの電話ステンドグラス風チャーム", price: 1800 },
+    { id: "lizard-plush-charm", name: "トカゲさんぬいぐるみチャーム", price: 2200 },
+    { id: "lizard-body-seal", name: "トカゲさんボディシール", price: 700 },
+    { id: "kyubey-magnet-memo", name: "キュゥべえ　マグネットメモスタンド", price: 1800 },
+    { id: "fake-city-flake-sticker", name: "偽街の子供達フレークシール", price: 900 },
+    { id: "jewelry-ballpoint", name: "ジュエリーボールペン（全6種）", price: 1100 },
+    { id: "double-sided-acrylic-charm", name: "両面アクリルチャーム", price: 1300 },
+    { id: "large-card", name: "大判カード", price: 500 },
+    { id: "diecut-mini-cushion", name: "ダイカットミニクッション", price: 3900 }
   ];
 
-  var MAX_QTY = 20;
-  var STORAGE_KEY = "statice_goods_register_v1";
+  var STORAGE_KEY = "walpurgis_goods_register_v1";
+  var MAX_QTY = 99;
   var quantities = {};
+  var selectedOnly = false;
+  var searchText = "";
 
   function yen(value) {
     return "￥" + Number(value).toLocaleString("ja-JP");
   }
 
-  function loadQuantities() {
-    products.forEach(function (p) {
-      quantities[p.id] = 0;
-    });
+  function escapeHtml(text) {
+    return String(text)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+  }
 
+  function loadQuantities() {
+    products.forEach(function (p) { quantities[p.id] = 0; });
     try {
       var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
       products.forEach(function (p) {
         var n = parseInt(saved[p.id], 10);
-        if (!isNaN(n)) {
-          quantities[p.id] = Math.max(0, Math.min(MAX_QTY, n));
-        }
+        if (!isNaN(n)) quantities[p.id] = Math.max(0, Math.min(MAX_QTY, n));
       });
-    } catch (e) {
-      // localStorageが使えない環境では保存なしで動作
-    }
+    } catch (e) {}
   }
 
   function saveQuantities() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(quantities));
-    } catch (e) {}
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(quantities)); } catch (e) {}
   }
 
   function totalAmount() {
@@ -558,37 +796,50 @@
     }, 0);
   }
 
+  function totalPieces() {
+    return products.reduce(function (sum, p) { return sum + quantities[p.id]; }, 0);
+  }
+
   function selectedProducts() {
-    return products.filter(function (p) {
-      return quantities[p.id] > 0;
-    });
+    return products.filter(function (p) { return quantities[p.id] > 0; });
+  }
+
+  function isVisible(p) {
+    var matchesSearch = !searchText || p.name.toLowerCase().indexOf(searchText) !== -1;
+    var matchesSelected = !selectedOnly || quantities[p.id] > 0;
+    return matchesSearch && matchesSelected;
   }
 
   function renderProducts() {
     var list = document.getElementById("productList");
+    var visibleCount = 0;
 
-    list.innerHTML = products.map(function (p) {
+    list.innerHTML = products.map(function (p, index) {
       var q = quantities[p.id];
       var subtotal = p.price * q;
+      var visible = isVisible(p);
+      if (visible) visibleCount += 1;
 
       return [
-        '<article class="product' + (q > 0 ? ' is-selected' : '') + '" data-id="' + p.id + '">',
+        '<article class="product' + (q > 0 ? ' is-selected' : '') + (!visible ? ' is-hidden' : '') + '" data-id="' + p.id + '">',
           '<div>',
-            '<h2 class="product-name">' + p.name + '</h2>',
+            '<div class="product-index">ITEM ' + String(index + 1).padStart(2, "0") + '</div>',
+            '<h2 class="product-name">' + escapeHtml(p.name) + '</h2>',
             '<div class="product-meta">',
               '<span class="unit-price">' + yen(p.price) + '</span>',
               '<span class="subtotal">小計 ' + yen(subtotal) + '</span>',
             '</div>',
           '</div>',
-
-          '<div class="qty-control" aria-label="' + p.name + 'の数量">',
-            '<button class="qty-button minus" type="button" aria-label="' + p.name + 'を1個減らす">−</button>',
+          '<div class="qty-control" aria-label="' + escapeHtml(p.name) + 'の数量">',
+            '<button class="qty-button minus" type="button" aria-label="' + escapeHtml(p.name) + 'を1個減らす">−</button>',
             '<span class="qty" aria-live="polite">' + q + '</span>',
-            '<button class="qty-button plus" type="button" aria-label="' + p.name + 'を1個増やす">＋</button>',
+            '<button class="qty-button plus" type="button" aria-label="' + escapeHtml(p.name) + 'を1個増やす">＋</button>',
           '</div>',
         '</article>'
       ].join("");
     }).join("");
+
+    document.getElementById("emptySearch").classList.toggle("is-visible", visibleCount === 0);
   }
 
   function renderReceipt() {
@@ -601,11 +852,10 @@
       box.innerHTML = selected.map(function (p) {
         var q = quantities[p.id];
         var subtotal = p.price * q;
-
         return [
           '<div class="receipt-row">',
             '<div>',
-              '<div class="receipt-row-name">' + p.name + '</div>',
+              '<div class="receipt-row-name">' + escapeHtml(p.name) + '</div>',
               '<div class="receipt-row-detail">' + yen(p.price) + ' × ' + q + '</div>',
             '</div>',
             '<div class="receipt-row-price">' + yen(subtotal) + '</div>',
@@ -615,8 +865,10 @@
     }
 
     var total = totalAmount();
+    var pieces = totalPieces();
     document.getElementById("receiptTotal").textContent = yen(total);
     document.getElementById("stickyTotal").textContent = yen(total);
+    document.getElementById("stickyCount").textContent = pieces + "点 / " + selected.length + "種類";
   }
 
   function updateAll() {
@@ -626,6 +878,8 @@
   }
 
   function changeQuantity(id, delta) {
+    var product = products.find(function (p) { return p.id === id; });
+    if (!product) return;
     var next = (quantities[id] || 0) + delta;
     quantities[id] = Math.max(0, Math.min(MAX_QTY, next));
     updateAll();
@@ -634,32 +888,77 @@
   document.getElementById("productList").addEventListener("click", function (event) {
     var button = event.target.closest(".qty-button");
     if (!button) return;
-
     var card = button.closest(".product");
     var id = card.getAttribute("data-id");
+    changeQuantity(id, button.classList.contains("plus") ? 1 : -1);
+  });
 
-    if (button.classList.contains("plus")) {
-      changeQuantity(id, 1);
-    } else if (button.classList.contains("minus")) {
-      changeQuantity(id, -1);
-    }
+  document.getElementById("searchInput").addEventListener("input", function (event) {
+    searchText = event.target.value.trim().toLowerCase();
+    renderProducts();
+  });
+
+  document.getElementById("selectedOnlyButton").addEventListener("click", function () {
+    selectedOnly = !selectedOnly;
+    this.setAttribute("aria-pressed", selectedOnly ? "true" : "false");
+    this.textContent = selectedOnly ? "全商品を表示" : "選択中だけ表示";
+    renderProducts();
   });
 
   document.getElementById("resetButton").addEventListener("click", function () {
     if (totalAmount() === 0) return;
-
     if (!window.confirm("数量をすべて0に戻しますか？")) return;
-
-    products.forEach(function (p) {
-      quantities[p.id] = 0;
-    });
-
+    products.forEach(function (p) { quantities[p.id] = 0; });
     updateAll();
     document.getElementById("notice").textContent = "数量をリセットしました。";
   });
 
   document.getElementById("scrollTopButton").addEventListener("click", function () {
     document.querySelector(".intro").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  function receiptText() {
+    var selected = selectedProducts();
+    var lines = ["〈ワルプルギスの廻天〉 GOODS 購入リスト", ""];
+    selected.forEach(function (p) {
+      var q = quantities[p.id];
+      lines.push(p.name + " / " + yen(p.price) + " × " + q + " = " + yen(p.price * q));
+    });
+    lines.push("", "TOTAL " + yen(totalAmount()));
+    return lines.join("\n");
+  }
+
+  document.getElementById("copyButton").addEventListener("click", function () {
+    var notice = document.getElementById("notice");
+    if (selectedProducts().length === 0) {
+      notice.textContent = "商品を1つ以上選んでください。";
+      return;
+    }
+
+    var text = receiptText();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        notice.textContent = "購入リストをコピーしました。";
+      }).catch(function () { fallbackCopy(text); });
+    } else {
+      fallbackCopy(text);
+    }
+
+    function fallbackCopy(value) {
+      var ta = document.createElement("textarea");
+      ta.value = value;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        notice.textContent = "購入リストをコピーしました。";
+      } catch (e) {
+        notice.textContent = "コピーできませんでした。";
+      }
+      ta.remove();
+    }
   });
 
   function roundedRect(ctx, x, y, w, h, r) {
@@ -674,32 +973,48 @@
   }
 
   function downloadCanvas(canvas) {
+    var filename = "walpurgis-goods-" + new Date().toISOString().slice(0, 10) + ".png";
     if (canvas.toBlob) {
       canvas.toBlob(function (blob) {
         if (!blob) return;
         var url = URL.createObjectURL(blob);
         var a = document.createElement("a");
         a.href = url;
-        a.download = "statice-goods-" + new Date().toISOString().slice(0, 10) + ".png";
+        a.download = filename;
         document.body.appendChild(a);
         a.click();
         a.remove();
-        setTimeout(function () {
-          URL.revokeObjectURL(url);
-        }, 1000);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
       }, "image/png");
     } else {
       var a = document.createElement("a");
       a.href = canvas.toDataURL("image/png");
-      a.download = "statice-goods.png";
+      a.download = filename;
       a.click();
     }
+  }
+
+  function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight) {
+    var chars = Array.from(text);
+    var line = "";
+    var lines = [];
+    chars.forEach(function (ch) {
+      var test = line + ch;
+      if (ctx.measureText(test).width > maxWidth && line) {
+        lines.push(line);
+        line = ch;
+      } else {
+        line = test;
+      }
+    });
+    if (line) lines.push(line);
+    lines.slice(0, 2).forEach(function (value, i) { ctx.fillText(value, x, y + i * lineHeight); });
+    return Math.min(lines.length, 2);
   }
 
   function saveReceiptImage() {
     var selected = selectedProducts();
     var notice = document.getElementById("notice");
-
     if (selected.length === 0) {
       notice.textContent = "商品を1つ以上選んでから画像保存してください。";
       return;
@@ -713,11 +1028,12 @@
     try {
       var W = 1200;
       var padding = 72;
-      var headerRatio = 640 / 200;
-      var headerH = Math.round(W / headerRatio);
-      var rowH = 104;
+      var img = document.getElementById("headerImage");
+      var ratio = (img.naturalWidth && img.naturalHeight) ? img.naturalWidth / img.naturalHeight : 1536 / 588;
+      var headerH = Math.round(W / ratio);
+      var rowH = 116;
       var receiptTop = headerH + 52;
-      var contentH = 170 + (selected.length * rowH) + 150;
+      var contentH = 166 + (selected.length * rowH) + 152;
       var H = receiptTop + contentH + 64;
 
       var canvas = document.createElement("canvas");
@@ -725,99 +1041,95 @@
       canvas.height = H;
       var ctx = canvas.getContext("2d");
 
-      // background
-      ctx.fillStyle = "#fff7fb";
+      ctx.fillStyle = "#100c16";
       ctx.fillRect(0, 0, W, H);
 
-      // header image
-      var img = document.getElementById("headerImage");
       if (img.complete && img.naturalWidth) {
         ctx.drawImage(img, 0, 0, W, headerH);
       } else {
-        ctx.fillStyle = "#ef168f";
+        ctx.fillStyle = "#efefe9";
         ctx.fillRect(0, 0, W, headerH);
       }
 
-      // receipt card
       var cardX = padding;
       var cardY = receiptTop;
       var cardW = W - padding * 2;
       var cardH = contentH;
 
       ctx.save();
-      ctx.shadowColor = "rgba(112, 31, 70, 0.13)";
-      ctx.shadowBlur = 32;
-      ctx.shadowOffsetY = 10;
+      ctx.shadowColor = "rgba(0,0,0,.34)";
+      ctx.shadowBlur = 34;
+      ctx.shadowOffsetY = 12;
       roundedRect(ctx, cardX, cardY, cardW, cardH, 34);
-      ctx.fillStyle = "#ffffff";
+      ctx.fillStyle = "#21182d";
       ctx.fill();
       ctx.restore();
 
-      // pink receipt header
       roundedRect(ctx, cardX, cardY, cardW, 130, 34);
-      ctx.fillStyle = "#ef168f";
+      ctx.fillStyle = "#513766";
       ctx.fill();
-      ctx.fillStyle = "#ef168f";
       ctx.fillRect(cardX, cardY + 65, cardW, 65);
 
-      ctx.fillStyle = "rgba(255,255,255,.82)";
-      ctx.font = '700 24px -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif';
-      ctx.fillText("STATICE GOODS", cardX + 46, cardY + 45);
+      ctx.strokeStyle = "rgba(216,194,122,.55)";
+      ctx.lineWidth = 2;
+      roundedRect(ctx, cardX, cardY, cardW, cardH, 34);
+      ctx.stroke();
+
+      ctx.fillStyle = "#d8c27a";
+      ctx.font = '700 22px -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif';
+      ctx.fillText("WALPURGIS GOODS", cardX + 46, cardY + 44);
 
       ctx.fillStyle = "#ffffff";
-      ctx.font = '800 36px -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif';
-      ctx.fillText("MY SHOPPING LIST", cardX + 46, cardY + 92);
+      ctx.font = '600 36px Georgia, "Times New Roman", serif';
+      ctx.fillText("MY SHOPPING LIST", cardX + 46, cardY + 91);
 
-      var y = cardY + 172;
-
+      var y = cardY + 174;
       selected.forEach(function (p, index) {
         var q = quantities[p.id];
         var subtotal = p.price * q;
 
-        ctx.fillStyle = "#33242d";
-        ctx.font = '700 28px -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif';
-        ctx.fillText(p.name, cardX + 46, y);
+        ctx.fillStyle = "#f4eff7";
+        ctx.font = '700 27px -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif';
+        drawWrappedText(ctx, p.name, cardX + 46, y, 650, 34);
 
-        ctx.fillStyle = "#8b7882";
-        ctx.font = '500 21px -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif';
-        ctx.fillText(yen(p.price) + " × " + q, cardX + 46, y + 34);
+        ctx.fillStyle = "#b9adbf";
+        ctx.font = '500 20px -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif';
+        ctx.fillText(yen(p.price) + " × " + q, cardX + 46, y + 68);
 
         ctx.textAlign = "right";
-        ctx.fillStyle = "#33242d";
-        ctx.font = '750 28px -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif';
-        ctx.fillText(yen(subtotal), cardX + cardW - 46, y + 18);
+        ctx.fillStyle = "#d8c27a";
+        ctx.font = '600 28px Georgia, "Times New Roman", serif';
+        ctx.fillText(yen(subtotal), cardX + cardW - 46, y + 20);
         ctx.textAlign = "left";
 
         if (index < selected.length - 1) {
-          ctx.strokeStyle = "#f1d8e5";
+          ctx.strokeStyle = "rgba(216,194,122,.20)";
           ctx.lineWidth = 2;
           ctx.setLineDash([8, 8]);
           ctx.beginPath();
-          ctx.moveTo(cardX + 46, y + 66);
-          ctx.lineTo(cardX + cardW - 46, y + 66);
+          ctx.moveTo(cardX + 46, y + 86);
+          ctx.lineTo(cardX + cardW - 46, y + 86);
           ctx.stroke();
           ctx.setLineDash([]);
         }
-
         y += rowH;
       });
 
-      // total line
-      ctx.strokeStyle = "#efcddd";
+      ctx.strokeStyle = "rgba(216,194,122,.45)";
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(cardX + 46, y - 6);
-      ctx.lineTo(cardX + cardW - 46, y - 6);
+      ctx.moveTo(cardX + 46, y - 5);
+      ctx.lineTo(cardX + cardW - 46, y - 5);
       ctx.stroke();
 
-      ctx.fillStyle = "#33242d";
-      ctx.font = '800 25px -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif';
+      ctx.fillStyle = "#d8c27a";
+      ctx.font = '800 24px -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif';
       ctx.fillText("TOTAL", cardX + 46, y + 62);
 
       ctx.textAlign = "right";
-      ctx.fillStyle = "#ef168f";
-      ctx.font = '850 52px -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif';
-      ctx.fillText(yen(totalAmount()), cardX + cardW - 46, y + 68);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = '600 54px Georgia, "Times New Roman", serif';
+      ctx.fillText(yen(totalAmount()), cardX + cardW - 46, y + 69);
       ctx.textAlign = "left";
 
       downloadCanvas(canvas);
